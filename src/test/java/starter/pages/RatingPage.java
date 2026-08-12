@@ -4,56 +4,62 @@ import net.thucydides.core.annotations.Step;
 import net.thucydides.core.pages.PageObject;
 import org.openqa.selenium.By;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 public class RatingPage extends PageObject {
+
     private By buttonDetailItemsOne() {
         return By.xpath("//*[@class=\"row align-stretch\"]/div[15]/div/div[3]/div[2]/button[1]");
     }
-    private By rate1() {
-        return By.xpath("//*[@class=\"v-rating v-rating--dense\"]/button[1]");
+
+    private By ratingButton(int star) {
+        return By.xpath("//*[@class=\"v-rating v-rating--dense\"]/button[" + star + "]");
     }
-    private By rate2() {
-        return By.xpath("//*[@class=\"v-rating v-rating--dense\"]/button[2]");
-    }
-    private By rate3() {
-        return By.xpath("//*[@class=\"v-rating v-rating--dense\"]/button[3]");
-    }
-    private By rate4() {
-        return By.xpath("//*[@class=\"v-rating v-rating--dense\"]/button[4]");
-    }
-    private By rate5() {
-        return By.xpath("//*[@class=\"v-rating v-rating--dense\"]/button[5]");
-    }
-    private By ratingpage() {
+
+    private By ratingPageElement() {
         return By.xpath("//*[@class=\"row\"]");
     }
 
-    @Step
+    @Step("Click detail button on item 1")
     public void clickButtonDetailItemsOne() {
-        $(buttonDetailItemsOne()).click();
-    }
-    @Step
-    public void rateOne() {
-        $(rate1()).click();
-    }
-    @Step
-    public void rateTwo() {
-        $(rate2()).click();
-    }
-    @Step
-    public void rateThree() {
-        $(rate3()).click();
-    }
-    @Step
-    public void rateFour() {
-        $(rate4()).click();
-    }
-    @Step
-    public void rateFive() {
-        $(rate5()).click();
-    }
-    @Step
-    public boolean validateRatingPage() {
-        return $(ratingpage()).isDisabled();
+        $(buttonDetailItemsOne()).waitUntilClickable().click();
     }
 
+    @Step("Rate item with {0} star(s)")
+    public void rateItem(int stars) {
+        $(ratingButton(stars)).waitUntilClickable().click();
+    }
+
+    @Step("Rate item 1 star")
+    public void rateOne() {
+        rateItem(1);
+    }
+
+    @Step("Rate item 2 stars")
+    public void rateTwo() {
+        rateItem(2);
+    }
+
+    @Step("Rate item 3 stars")
+    public void rateThree() {
+        rateItem(3);
+    }
+
+    @Step("Rate item 4 stars")
+    public void rateFour() {
+        rateItem(4);
+    }
+
+    @Step("Rate item 5 stars")
+    public void rateFive() {
+        rateItem(5);
+    }
+
+    @Step("Validate rating page is displayed")
+    public void validateRatingPage() {
+        $(ratingPageElement()).waitUntilVisible();
+        assertThat($(ratingPageElement()).isVisible())
+                .as("Rating page should be displayed")
+                .isTrue();
+    }
 }

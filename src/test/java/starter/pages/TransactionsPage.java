@@ -5,50 +5,50 @@ import net.thucydides.core.pages.PageObject;
 import org.openqa.selenium.By;
 
 public class TransactionsPage extends PageObject {
-    private By iconProduk() {
-        return By.xpath("//*[@class=\"v-data-table-header\"]/tr/th[1]");
+
+    private By columnHeader(int index) {
+        return By.xpath("//*[@class=\"v-data-table-header\"]/tr/th[" + index + "]");
     }
-    private By iconHarga() {
-        return By.xpath("//*[@class=\"v-data-table-header\"]/tr/th[2]");
-    }
-    private By iconBanyaknya() {
-        return By.xpath("//*[@class=\"v-data-table-header\"]/tr/th[3]");
-    }
-    private By iconSubHarga() {
-        return By.xpath("//*[@class=\"v-data-table-header\"]/tr/th[4]");
-    }
-    private By iconSelanjutnya() {
+
+    private By buttonNext() {
         return By.xpath("//*[@class=\"v-data-footer\"]/div[4]");
     }
-    private By iconKembali() {
+
+    private By buttonBack() {
         return By.xpath("//*[@class=\"v-data-footer\"]/div[3]");
     }
-    @Step
+
+    @Step("Click product column header to sort")
     public void clickButtonProduk() {
-        $(iconProduk()).click();
-        $(iconProduk()).click();
+        $(columnHeader(1)).waitUntilClickable().click();
+        $(columnHeader(1)).waitUntilClickable().click();
     }
-    @Step
+
+    @Step("Click price column header to sort")
     public void clickButtonHarga() {
-        $(iconHarga()).click();
-        $(iconHarga()).click();
+        $(columnHeader(2)).waitUntilClickable().click();
+        $(columnHeader(2)).waitUntilClickable().click();
     }
-    @Step
+
+    @Step("Click quantity column header to sort")
     public void clickButtonBanyaknya() {
-        $(iconBanyaknya()).click();
-        $(iconBanyaknya()).click();
+        $(columnHeader(3)).waitUntilClickable().click();
+        $(columnHeader(3)).waitUntilClickable().click();
     }
-    @Step
+
+    @Step("Click sub-total column header to sort")
     public void clickButtonSubHarga() {
-        $(iconSubHarga()).click();
-        $(iconSubHarga()).click();
+        $(columnHeader(4)).waitUntilClickable().click();
+        $(columnHeader(4)).waitUntilClickable().click();
     }
-    @Step
+
+    @Step("Click next page button")
     public void clickButtonNext() {
-        $(iconSelanjutnya()).click();
+        $(buttonNext()).waitUntilClickable().click();
     }
-    @Step
+
+    @Step("Click previous page button")
     public void clickButtonBack() {
-        $(iconKembali()).click();
+        $(buttonBack()).waitUntilClickable().click();
     }
 }
